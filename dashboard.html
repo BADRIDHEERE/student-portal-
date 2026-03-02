@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Student Portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="db.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Bedrudin Uni</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="#" class="nav-link active" data-view="dashboard">
+                        <i class="fa-solid fa-border-all"></i>
+                        <span>Dashboard</span>
+                    </a></li>
+                <li><a href="#" class="nav-link" data-view="results">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>Results</span>
+                    </a></li>
+                <li><a href="#" class="nav-link" data-view="attendance">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a></li>
+                <li><a href="#" class="nav-link" data-view="courses">
+                        <i class="fa-solid fa-book"></i>
+                        <span>Course Reg</span>
+                    </a></li>
+                <li><a href="#" class="nav-link" data-view="materials">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>Materials</span>
+                    </a></li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <div class="logout-btn" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">Welcome back, <span id="studentName">Student</span></p>
+                </div>
+                <div class="user-profile">
+                    <i class="fa-regular fa-bell" style="font-size: 1.2rem; cursor: pointer;"></i>
+                    <img src="https://ui-avatars.com/api/?name=Student&background=random" alt="User Profile"
+                        id="profileImage">
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="view-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="stat-info">
+                            <span>Enrolled Courses</span>
+                            <h3 id="statCourses">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+                        <div class="stat-info">
+                            <span>Current CGPA</span>
+                            <h3 id="statCgpa">3.85</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <div class="stat-info">
+                            <span>Attendance Rate</span>
+                            <h3 id="statAttendance">95%</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>Important Announcements</h3>
+                    <div class="news-feed" id="announcementsFeed">
+                        <!-- Announcements loaded here via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results View -->
+            <section id="view-results" class="view-section">
+                <div class="table-container">
+                    <h3>Academic Results</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Credits</th>
+                                <th>Grade</th>
+                                <th>Semester</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Attendance View -->
+            <section id="view-attendance" class="view-section">
+                <div class="table-container">
+                    <h3>Attendance Records</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Course Code</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Courses View -->
+            <section id="view-courses" class="view-section">
+                <h3 class="mb-2">Available Courses</h3>
+                <div class="course-grid" id="courseGrid">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- Materials View -->
+            <section id="view-materials" class="view-section">
+                <div class="table-container">
+                    <h3>Study Materials</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Course</th>
+                                <th>Size</th>
+                                <th>Type</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materialsTableBody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
